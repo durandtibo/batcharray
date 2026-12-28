@@ -129,7 +129,7 @@ def select_along_batch(data: T, index: int) -> T:
         ... }
         >>> out = select_along_batch(data, index=2)
         >>> out
-        {'a': array([4, 5]), 'b': np.int64(2)}
+        {'a': array([4, 5]), 'b': array(2)}
 
         ```
     """
