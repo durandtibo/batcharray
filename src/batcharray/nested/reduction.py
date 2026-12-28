@@ -61,7 +61,7 @@ def argmax_along_batch(data: T, *, keepdims: bool = False) -> T:
         ... }
         >>> out = argmax_along_batch(data)
         >>> out
-        {'a': array([4, 4]), 'b': np.int64(0)}
+        {'a': array([4, 4]), 'b': array(0)}
         >>> out = argmax_along_batch(data, keepdims=True)
         >>> out
         {'a': array([[4, 4]]), 'b': array([0])}
@@ -125,7 +125,7 @@ def argmin_along_batch(data: T, *, keepdims: bool = False) -> T:
         ... }
         >>> out = argmin_along_batch(data)
         >>> out
-        {'a': array([0, 0]), 'b': np.int64(4)}
+        {'a': array([0, 0]), 'b': array(4)}
         >>> out = argmin_along_batch(data, keepdims=True)
         >>> out
         {'a': array([[0, 0]]), 'b': array([4])}
@@ -187,7 +187,7 @@ def max_along_batch(data: T, *, keepdims: bool = False) -> T:
         ... }
         >>> out = max_along_batch(data)
         >>> out
-        {'a': array([8, 9]), 'b': np.int64(4)}
+        {'a': array([8, 9]), 'b': array(4)}
         >>> out = max_along_batch(data, keepdims=True)
         >>> out
         {'a': array([[8, 9]]), 'b': array([4])}
@@ -247,7 +247,7 @@ def mean_along_batch(data: T, *, keepdims: bool = False) -> T:
         ... }
         >>> out = mean_along_batch(data)
         >>> out
-        {'a': array([4., 5.]), 'b': np.float32(2.0)}
+        {'a': array([4., 5.]), 'b': array(2., dtype=float32)}
         >>> out = mean_along_batch(data, keepdims=True)
         >>> out
         {'a': array([[4., 5.]]), 'b': array([2.], dtype=float32)}
@@ -310,7 +310,7 @@ def median_along_batch(data: T, *, keepdims: bool = False) -> T:
         ... }
         >>> out = median_along_batch(data)
         >>> out
-        {'a': array([4., 5.]), 'b': np.float64(2.0)}
+        {'a': array([4., 5.]), 'b': array(2.)}
         >>> out = median_along_batch(data, keepdims=True)
         >>> out
         {'a': array([[4., 5.]]), 'b': array([2.])}
@@ -373,7 +373,7 @@ def min_along_batch(data: T, *, keepdims: bool = False) -> T:
         ... }
         >>> out = min_along_batch(data)
         >>> out
-        {'a': array([0, 1]), 'b': np.int64(0)}
+        {'a': array([0, 1]), 'b': array(0)}
         >>> out = min_along_batch(data, keepdims=True)
         >>> out
         {'a': array([[0, 1]]), 'b': array([0])}
@@ -433,7 +433,7 @@ def prod_along_batch(data: T, *, keepdims: bool = False) -> T:
         ... }
         >>> out = prod_along_batch(data)
         >>> out
-        {'a': array([  0, 945]), 'b': np.int64(120)}
+        {'a': array([  0, 945]), 'b': array(120)}
         >>> out = prod_along_batch(data, keepdims=True)
         >>> out
         {'a': array([[  0, 945]]), 'b': array([120])}
@@ -493,7 +493,7 @@ def sum_along_batch(data: T, *, keepdims: bool = False) -> T:
         ... }
         >>> out = sum_along_batch(data)
         >>> out
-        {'a': array([20, 25]), 'b': np.int64(10)}
+        {'a': array([20, 25]), 'b': array(10)}
         >>> out = sum_along_batch(data, keepdims=True)
         >>> out
         {'a': array([[20, 25]]), 'b': array([10])}
@@ -552,7 +552,7 @@ def std_along_batch(data: T, *, keepdims: bool = False, ddof: int = 0) -> T:
         >>> data = {"a": np.array([[0, 1], [2, 3], [4, 5], [6, 7], [8, 9]]), "b": np.array([2, 1, 0, -1, -2])}
         >>> out = std_along_batch(data)
         >>> out
-        {'a': array([2.82842712, 2.82842712]), 'b': np.float64(1.4142135623730951)}
+        {'a': array([2.82842712, 2.82842712]), 'b': array(1.41421356)}
         >>> out = std_along_batch(data, keepdims=True)
         >>> out
         {'a': array([[2.82842712, 2.82842712]]), 'b': array([1.41421356])}
@@ -610,7 +610,7 @@ def var_along_batch(data: T, *, keepdims: bool = False, ddof: int = 0) -> T:
         >>> data = {"a": np.array([[0, 1], [2, 3], [4, 5], [6, 7], [8, 9]]), "b": np.array([2, 1, 0, -1, -2])}
         >>> out = var_along_batch(data)
         >>> out
-        {'a': array([8., 8.]), 'b': np.float64(2.0)}
+        {'a': array([8., 8.]), 'b': array(2.)}
         >>> out = var_along_batch(data, keepdims=True)
         >>> out
         {'a': array([[8., 8.]]), 'b': array([2.])}
@@ -667,7 +667,7 @@ def any_along_batch(data: T, *, keepdims: bool = False) -> T:
         >>> data = {"a": np.array([[True, False], [True, True], [True, False]]), "b": np.array([True, False, True])}
         >>> out = any_along_batch(data)
         >>> out
-        {'a': array([ True,  True]), 'b': np.True_}
+        {'a': array([ True,  True]), 'b': array(True)}
         >>> out = any_along_batch(data, keepdims=True)
         >>> out
         {'a': array([[ True,  True]]), 'b': array([ True])}
@@ -723,7 +723,7 @@ def all_along_batch(data: T, *, keepdims: bool = False) -> T:
         >>> data = {"a": np.array([[True, False], [True, True], [True, False]]), "b": np.array([True, False, True])}
         >>> out = all_along_batch(data)
         >>> out
-        {'a': array([ True, False]), 'b': np.False_}
+        {'a': array([ True, False]), 'b': array(False)}
         >>> out = all_along_batch(data, keepdims=True)
         >>> out
         {'a': array([[ True, False]]), 'b': array([False])}
