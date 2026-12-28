@@ -43,13 +43,23 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # ratchet:actions/checkout@v7
+      - name: Install uv and activate an environment
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # ratchet:astral-sh/setup-uv@v10.4.2
+        with:
+          activate-environment: true
       - name: Verify Build
+        id: verify
         uses: durandtibo/verify-uv-build-action@666b82079954be2e7d42d2dd6b55ef66ef1a2776 # ratchet:durandtibo/verify-uv-build-action@v0.1.2
         with:
           package-name: batcharray
-          package-extra: ${{ matrix.package-extra }}
+          package-extras: ${{ matrix.package-extra }}
           package-dependencies: "coola,numpy"
           dist-type: ${{ matrix.dist-type }}
+      - name: Install the built package
+        shell: bash
+        env:
+          DIST_PATH: ${{ matrix.dist-type == 'sdist' && steps.verify.outputs.sdist-path || steps.verify.outputs.wheel-path }}
+        run: uv pip install "$DIST_PATH"
       - name: Run package checks
         shell: bash
         run: |2
@@ -98,13 +108,17 @@ jobs:
           python-version: ${{ matrix.python-version }}
           activate-environment: true
       - name: Verify Build
+        id: verify
         uses: durandtibo/verify-uv-build-action@666b82079954be2e7d42d2dd6b55ef66ef1a2776 # ratchet:durandtibo/verify-uv-build-action@v0.1.2
         with:
           package-name: batcharray
-          package-extra: all
           package-dependencies: "coola,numpy"
           dist-type: ${{ matrix.dist-type }}
-          verify-sdist-extra: false
+      - name: Install the built package
+        shell: bash
+        env:
+          DIST_PATH: ${{ matrix.dist-type == 'sdist' && steps.verify.outputs.sdist-path || steps.verify.outputs.wheel-path }}
+        run: uv pip install "$DIST_PATH"
       - name: Run package checks
         run: |2
 
